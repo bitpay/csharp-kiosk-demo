@@ -9,3 +9,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # 3.1.0 and later do not support .NET 7, so no tests run.
+      - dependency-name: "xunit.runner.visualstudio"
+        versions: [">=3.1.0"]

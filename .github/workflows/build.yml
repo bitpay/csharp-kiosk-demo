@@ -33,6 +33,6 @@ jobs:
       - name: Build
         run: dotnet build --no-restore
       - name: Unit test
-        run: dotnet test CsharpKioskDemoDotnet.Tests --no-restore --verbosity n
+        run: dotnet test CsharpKioskDemoDotnet.Tests --no-restore --verbosity n -- RunConfiguration.TreatNoTestsAsError=true
       - name: Integration test
-        run: dotnet test CsharpKioskDemoDotnet.IntegrationTests --verbosity n
+        run: dotnet test CsharpKioskDemoDotnet.IntegrationTests --verbosity n -- RunConfiguration.TreatNoTestsAsError=true
