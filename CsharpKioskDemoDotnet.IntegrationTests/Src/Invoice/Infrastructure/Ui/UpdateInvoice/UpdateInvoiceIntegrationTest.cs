@@ -45,7 +45,7 @@ public class UpdateInvoiceIntegrationTest : AbstractUiIntegrationTest
 
         // when
         var result = await Post(
-            "/invoices/12312412", 
+            "/invoices/" + Guid.NewGuid(),
             updateDataJson,
             new Dictionary<string, string>
             {
@@ -62,6 +62,25 @@ public class UpdateInvoiceIntegrationTest : AbstractUiIntegrationTest
             "new",
             GetInvoiceRepository().FindById(invoice.Id).Status
         );
+    }
+
+    [Theory]
+    [InlineData("12312412")]
+    [InlineData("first%0Asecond")]
+    public async Task POST_UuidIsNotValid_ReturnNotFound(string uuid)
+    {
+        // when
+        var result = await Post(
+            "/invoices/" + uuid,
+            UnitTest.GetDataFromFile("updateData.json"),
+            new Dictionary<string, string>
+            {
+                { "x-signature", "randomsignature" }
+            }
+        );
+
+        // then
+        Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
     }
 
     [Fact]

@@ -54,6 +54,11 @@ public class HttpUpdateInvoice : Controller
         ArgumentNullException.ThrowIfNull(rawBody);
         ArgumentNullException.ThrowIfNull(token);
 
+        if (!Guid.TryParse(uuid, out var invoiceUuid))
+        {
+            return NotFound();
+        }
+
         var body = JsonConvert.DeserializeObject<Dictionary<string, object>>(rawBody);
 
         ArgumentNullException.ThrowIfNull(body);
@@ -61,7 +66,7 @@ public class HttpUpdateInvoice : Controller
         if (_webhookVerifier.Verify(token, signature, rawBody)) {
             try
             {
-                _updateInvoice.Execute(uuid, GetData(body));
+                _updateInvoice.Execute(invoiceUuid.ToString(), GetData(body));
 
                 return Ok();
             }
@@ -79,7 +84,7 @@ public class HttpUpdateInvoice : Controller
                 "Webhook signature verification failed",
                 new Dictionary<string, object?>
                 {
-                    { "uuid", uuid }
+                    { "uuid", invoiceUuid }
                 }
             );
 
